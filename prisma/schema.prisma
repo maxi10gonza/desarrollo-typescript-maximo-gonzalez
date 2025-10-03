@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  user
+}
+
+enum EquipmentStatus {
+  available
+  assigned
+  in_repair
+  retired
+}
+
+model User {
+  id           String      @id @default(cuid())
+  name         String
+  email        String      @unique
+  passwordHash String
+  role         Role        @default(user)
+  equipments   Equipment[] @relation("UserEquipments")
+  createdAt    DateTime    @default(now())
+}
+
+model Equipment {
+  id           String              @id @default(cuid())
+  serial       String              @unique
+  name         String
+  type         String
+  brand        String
+  model        String
+  status       EquipmentStatus     @default(available)
+  location     String
+  purchaseDate DateTime?
+  warrantyEnd  DateTime?
+  assignedTo   User?               @relation("UserEquipments", fields: [assignedToId], references: [id])
+  assignedToId String?
+  notes        String?
+  createdAt    DateTime            @default(now())
+  histories    AssignmentHistory[] @relation("EquipmentHistory")
+}
+
+model AssignmentHistory {
+  id          String    @id @default(cuid())
+  equipment   Equipment @relation("EquipmentHistory", fields: [equipmentId], references: [id])
+  equipmentId String
+  fromUserId  String?
+  toUserId    String?
+  changedAt   DateTime  @default(now())
+  comment     String?
+}
