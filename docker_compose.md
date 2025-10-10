@@ -5,8 +5,9 @@ Docker y Docker Compose instalados.
 
 ## Configurar variables de entorno
 Crea tu archivo .env a partir del ejemplo y completa el JWT_SECRET:
-   ```bash
+```bash
    cp .env.example .env
+```
 
 Edita .env (valores por defecto válidos para desarrollo):
 
