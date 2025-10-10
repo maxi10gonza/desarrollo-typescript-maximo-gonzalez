@@ -34,9 +34,10 @@ docker compose exec db sh -lc 'psql -U $POSTGRES_USER -d $POSTGRES_DB -c "\dt"'
 ```
 
 ## Comandos útiles
-### Acción                              Comando
-Ver logs en vivo (API)                  docker compose logs -f api
-Ver logs en vivo (DB)                   docker compose logs -f db
-Apagar contenedores                     docker compose down
-Apagar y borrar volúmenes (datos)       docker compose down -v
-Reconstruir desde cero                  docker compose up --build
+| Acción                            | Comando                      |
+| --------------------------------- | ---------------------------- |
+| Ver logs en vivo (API)            | `docker compose logs -f api` |
+| Ver logs en vivo (DB)             | `docker compose logs -f db`  |
+| Apagar contenedores               | `docker compose down`        |
+| Apagar y borrar volúmenes (datos) | `docker compose down -v`     |
+| Reconstruir desde cero            | `docker compose up --build`  | 
