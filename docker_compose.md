@@ -9,7 +9,7 @@ Crea tu archivo .env a partir del ejemplo y completa el JWT_SECRET:
    cp .env.example .env
 ```
 
-#### Edita .env (valores por defecto válidos para desarrollo):
+### Edita .env (valores por defecto válidos para desarrollo):
 
 PORT=3000
 JWT_SECRET=pon_un_secreto_largo_y_unico
